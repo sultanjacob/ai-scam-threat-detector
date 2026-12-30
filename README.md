@@ -9,13 +9,20 @@ This repository is structured into four sequential, self-contained notebooks dem
 
 Milestone	Notebook	Core NLP & Security Task	Models & Tools	Key Findings
 
-***Step 1***
+****Step 1****
+
 	01_scam_linguistic_eda_baseline.ipynb	Linguistic EDA, behavioural feature engineering & hybrid baseline	TF-IDF, Logistic Regression, ColumnTransformer, scikit-learn	Deduplicated 18,634 emails to 17,515 unique records; achieved 97.97% accuracy (0.9982 ROC-AUC) by combining n-grams with 6 engineered behavioural signals (urgency words, currency symbols, exclamation density).
-***Step 2***
+
+****Step 2****
+
 	02_finetuned_deberta_scam_classifier.ipynb	Contextual transformer fine-tuning & adversarial red-teaming	roberta-base, PyTorch, Hugging Face Trainer	Fine-tuned RoBERTa-base on GPU—pushing accuracy to 99.00% (0.9992 ROC-AUC), cutting both False Positives (22 ➔ 11) and False Negatives (49 ➔ 24) by 50%, and catching typosquatted brand spoofs ("PayPa1").
-***Step 3***
+
+****Step 3****
+
 	03_scam_tactic_entity_extractor.ipynb	Zero-shot social-engineering tactic profiling & IOC extraction	facebook/bart-large-mnli, dslim/bert-base-NER, Regex	Classified psychological levers (Urgency, Financial Lure, Authority Impersonation, Credential Harvesting) without labelled tactic data, extracted URLs/brands/money demands, and exposed legacy Bayesian "word-salad" spam evasion.
-***Step 4***
+	
+****Step 4****
+
 	04_explainable_scam_copilot_app.ipynb	Multi-model XAI Scam Co-Pilot & interactive web app	BART-MNLI, BERT-NER, Qwen/Qwen2.5-3B-Instruct, Gradio	Deployed a live Gradio web interface (share=True) combining automated IOC telemetry with Qwen2.5-3B plain-English risk verdicts and actionable user safety guidance.
 
 **Project Architecture & ProgressionExport to Sheets**
